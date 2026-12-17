@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://salamabdus.com/sitemap.xml
