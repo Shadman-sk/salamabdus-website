@@ -1,0 +1,40 @@
+---
+import Base from '../layouts/Base.astro';
+import Icon from '../components/Icon.astro';
+import { whatsappLink } from '../data/site';
+import { getContent, type Lang } from '../data/content';
+
+interface Props { lang: Lang; slug: string }
+const { lang, slug } = Astro.props;
+const { t, link, services, guides } = getContent(lang);
+const service = services.find((s) => s.slug === slug)!;
+const guide = guides.find((g) => g.slug === service.guide);
+---
+<Base lang={lang} title={t.service.metaTitle.replace('{name}', service.name)} description={service.summary}>
+  <section class="page-head">
+    <div class="container">
+      <p class="crumb"><a href={link('/')}>{t.home}</a> / <a href={link('/#services')}>{t.nav.services}</a></p>
+      <h1 set:html={t.service.title.replace('{name}', service.name.replace('&', '&amp;'))} />
+      <p class="lead">{service.intro}</p>
+      <div class="actions">
+        <a class="btn lime" href={link(`/?service=${service.slug}#contact`)}>{t.service.request}</a>
+        <a class="btn ghost" href={whatsappLink(t.whatsapp.service.replace('{name}', service.name))} target="_blank" rel="noopener">{t.service.ask}</a>
+      </div>
+    </div>
+  </section>
+  <section class="section">
+    <div class="container detail">
+      <div>
+        <h2>{t.service.included}</h2>
+        <ul class="checklist">{service.items.map((i) => <li><Icon size={20} path='<path d="m5 12 5 5 9-10"/>' />{i}</li>)}</ul>
+        {guide && (
+          <a class="card guide" href={link(`/guides/${guide.slug}/`)}><small>{t.service.relatedGuide}</small><h3>{guide.title}</h3><p>{guide.summary}</p></a>
+        )}
+      </div>
+      <nav class="card side" aria-label={t.service.all}>
+        <h2>{t.service.all}</h2>
+        {services.map((s) => <a href={link(`/services/${s.slug}/`)} aria-current={s === service ? 'page' : undefined}>{s.name}</a>)}
+      </nav>
+    </div>
+  </section>
+</Base>

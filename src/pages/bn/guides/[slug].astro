@@ -1,0 +1,7 @@
+---
+import Guide from '../../../views/Guide.astro';
+import { guides } from '../../../data/guides';
+
+export const getStaticPaths = () => guides.map(({ slug }) => ({ params: { slug } }));
+---
+<Guide lang="bn" slug={Astro.params.slug} />

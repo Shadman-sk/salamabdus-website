@@ -2,26 +2,40 @@
 import '@fontsource-variable/manrope/index.css';
 import '@fontsource-variable/newsreader/index.css';
 import '@fontsource-variable/newsreader/wght-italic.css';
+import '@fontsource-variable/noto-sans-bengali/index.css';
 import '../styles/global.css';
 import bodyFont from '@fontsource-variable/manrope/files/manrope-latin-wght-normal.woff2?url';
 import headingFont from '@fontsource-variable/newsreader/files/newsreader-latin-wght-normal.woff2?url';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 import { site } from '../data/site';
+import { getContent, localPath, type Lang } from '../data/content';
 
-interface Props { title?: string; description?: string; noindex?: boolean; schema?: object }
-const { title = site.title, description = site.description, noindex = false, schema } = Astro.props;
+interface Props { lang?: Lang; title?: string; description?: string; noindex?: boolean; schema?: object }
+const { lang = 'en', noindex = false, schema } = Astro.props;
+const { t } = getContent(lang);
+const { title = t.meta.title, description = t.meta.description } = Astro.props;
+const enPath = noindex ? '/' : Astro.url.pathname.replace(/^\/bn(?=\/)/, '');
+const alternate = localPath(lang === 'bn' ? 'en' : 'bn', enPath);
+const absolute = (path: string) => new URL(path, Astro.site).href;
 const canonical = new URL(Astro.url.pathname, Astro.site).href;
 const shareUrl = new URL('/share.png', Astro.site).href;
 ---
 <!doctype html>
-<html lang="en">
+<html lang={lang}>
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{title}</title>
     <meta name="description" content={description} />
     {noindex ? <meta name="robots" content="noindex" /> : <link rel="canonical" href={canonical} />}
+    {!noindex && (
+      <>
+        <link rel="alternate" hreflang="en" href={absolute(enPath)} />
+        <link rel="alternate" hreflang="bn" href={absolute(localPath('bn', enPath))} />
+        <link rel="alternate" hreflang="x-default" href={absolute(enPath)} />
+      </>
+    )}
     <meta name="theme-color" content="#133226" />
     <link rel="preload" href={bodyFont} as="font" type="font/woff2" crossorigin />
     <link rel="preload" href={headingFont} as="font" type="font/woff2" crossorigin />
@@ -29,6 +43,7 @@ const shareUrl = new URL('/share.png', Astro.site).href;
     <link rel="sitemap" href="/sitemap-index.xml" />
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content={site.name} />
+    <meta property="og:locale" content={lang === 'bn' ? 'bn_BD' : 'en_US'} />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
     <meta property="og:url" content={canonical} />
@@ -39,9 +54,9 @@ const shareUrl = new URL('/share.png', Astro.site).href;
     {schema && <script is:inline type="application/ld+json" set:html={JSON.stringify(schema).replace(/</g, '\\u003c')} />}
   </head>
   <body>
-    <a class="skip" href="#main">Skip to content</a>
-    <Header />
+    <a class="skip" href="#main">{t.nav.skip}</a>
+    <Header lang={lang} alternate={alternate} />
     <main id="main"><slot /></main>
-    <Footer />
+    <Footer lang={lang} />
   </body>
 </html>

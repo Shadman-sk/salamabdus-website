@@ -1,0 +1,191 @@
+---
+import { Image } from 'astro:assets';
+import Base from '../layouts/Base.astro';
+import Icon from '../components/Icon.astro';
+import EnquiryForm from '../components/EnquiryForm';
+import { site, whatsappLink } from '../data/site';
+import { getContent, type Lang } from '../data/content';
+
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const { t, link, services, guides, team, faqs } = getContent(lang);
+const [lead, ...moreGuides] = guides;
+
+const schema = {
+  '@context': 'https://schema.org',
+  '@type': 'ProfessionalService',
+  name: 'SALAMABDUS Consultancy Services',
+  url: `${site.url}/`,
+  email: site.email,
+  telephone: site.phone,
+  description: t.meta.description,
+  areaServed: 'Bangladesh',
+  founder: { '@type': 'Person', name: 'Abdus Salam Nihal', jobTitle: 'Founder' },
+  address: {
+    '@type': 'PostalAddress',
+    streetAddress: 'Venus Complex, 2nd Floor, Kha-199/3-4, Pragati Sarani, Middle Badda, Badda PS',
+    addressLocality: 'Dhaka',
+    postalCode: '1212',
+    addressCountry: 'BD',
+  },
+};
+---
+<Base lang={lang} schema={schema}>
+  <section class="hero">
+    <div class="container hero-grid">
+      <div>
+        <h1 set:html={t.hero.title} />
+        <p class="lead">{t.hero.text}</p>
+        <div class="actions" data-hide-wa>
+          <a class="btn primary" href="#contact">{t.hero.cta}</a>
+          <a class="btn outline" href={whatsappLink(t.whatsapp.hero)} target="_blank" rel="noopener">{t.hero.whatsapp}</a>
+        </div>
+        <ul class="ticks">{t.hero.ticks.map((x) => <li>{x}</li>)}</ul>
+      </div>
+      <div class="hero-visual" data-hide-wa>
+        <div class="calendar">
+          <h2>{t.hero.calendarTitle}</h2>
+          <ul>{t.hero.calendar.map(([name, when]) => <li><span>{name}</span><b>{when}</b></li>)}</ul>
+          <a class="faces" href="#team">
+            {team.map((m) => <Image src={m.photo} alt="" width={96} height={96} loading="eager" />)}
+            <span>{t.hero.faces}</span>
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="strip" aria-label={t.areas.label}>
+    <div class="strip-track">
+      <ul class="container">{t.areas.items.map((a) => <li>{a}</li>)}</ul>
+      <ul class="container copy" aria-hidden="true">{t.areas.items.map((a) => <li>{a}</li>)}</ul>
+    </div>
+  </section>
+
+  <section class="section" id="services">
+    <div class="container">
+      <div class="head">
+        <h2 set:html={t.services.title} />
+        <p>{t.services.text}</p>
+      </div>
+      <div class="services">
+        {services.map((s) => (
+          <a class="card service" href={link(`/services/${s.slug}/`)}>
+            <span class="service-icon"><Icon path={s.icon} /></span>
+            <h3>{s.name}</h3>
+            <p>{s.summary}</p>
+            <span class="more">{t.services.more} <Icon size={16} path='<path d="M5 12h14M13 6l6 6-6 6"/>' /></span>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section white" id="about">
+    <div class="container about">
+      <div>
+        <h2 set:html={t.about.title} />
+        <p>{t.about.text[0]}</p>
+        <p>{t.about.text[1]}</p>
+      </div>
+      <dl class="reasons">{t.about.reasons.map(([t, d]) => <div><dt>{t}</dt><dd>{d}</dd></div>)}</dl>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container sectors">
+      <div>
+        <h2 set:html={t.sectors.title} />
+        <p>{t.sectors.text}</p>
+      </div>
+      <ul>{t.sectors.items.map((s) => <li>{s}</li>)}</ul>
+    </div>
+  </section>
+
+  <section class="section band" id="how">
+    <svg class="watermark" viewBox="0 0 120 120" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true">
+      <path class="ring" d="M56.5 109.9A50 50 0 1 1 63.5 109.9" />
+      <path d="M47 75h26M42.5 89.2 60 35.5l17.5 53.7M82.5 40C82.5 28.5 72.5 23 60 23c-13.2 0-23.5 7.8-23.5 18.5C36.5 52.8 47 56.8 60 60c13 3.2 23.5 7.2 23.5 18.5 0 10.7-10.3 18-23.5 18-12.5 0-22.5-5.5-22.5-16.5" />
+    </svg>
+    <div class="container">
+      <div class="head">
+        <h2 set:html={t.how.title} />
+        <p>{t.how.text}</p>
+      </div>
+      <ol class="steps">{t.how.steps.map(([t, d]) => <li><h3>{t}</h3><p>{d}</p></li>)}</ol>
+      <p class="tools"><strong>{t.how.toolsLabel}</strong> {t.how.tools}</p>
+    </div>
+  </section>
+
+  <section class="section" id="guides">
+    <div class="container">
+      <div class="head">
+        <h2 set:html={t.guides.title} />
+        <p>{t.guides.text}</p>
+      </div>
+      <div class="guides">
+        <a class="guide-lead" href={link(`/guides/${lead.slug}/`)}>
+          <small>{lead.tag}</small><h3>{lead.title}</h3><p>{lead.summary}</p><span class="btn lime">{t.guides.read}</span>
+        </a>
+        <div>
+          {moreGuides.map((g) => (
+            <a class="card guide" href={link(`/guides/${g.slug}/`)}><small>{g.tag}</small><h3>{g.title}</h3><p>{g.summary}</p></a>
+          ))}
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section white" id="team">
+    <div class="container">
+      <div class="head">
+        <h2 set:html={t.team.title} />
+        <p>{t.team.text}</p>
+      </div>
+      <div class="team">
+        {team.map((m) => (
+          <article>
+            <div class="portrait"><Image src={m.photo} alt={`${t.team.portrait} ${m.name}`} widths={[200, 400]} sizes="200px" /></div>
+            <h3>{m.name}</h3>
+            <strong>{m.role}</strong>
+            <p>{m.bio}</p>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section band" id="faq">
+    <div class="container faq">
+      <h2 set:html={t.faqTitle} />
+      <div>
+        {faqs.map((f, i) => (
+          <details name="faq" open={i === 0}>
+            <summary>{f.q}<Icon size={20} path='<path d="m6 9 6 6 6-6"/>' /></summary>
+            <p>{f.a}</p>
+          </details>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="contact">
+    <div class="container contact">
+      <div class="contact-info" data-hide-wa>
+        <h2 set:html={t.contact.title} />
+        <p>{t.contact.text}</p>
+        <dl>
+          <div><dt>{t.contact.phone}</dt><dd><a href={`tel:${site.phone}`}>{site.phoneLabel}</a></dd></div>
+          <div><dt>{t.contact.email}</dt><dd><a href={`mailto:${site.email}`}>{site.email}</a></dd></div>
+          <div><dt>{t.contact.office}</dt><dd>{t.address}<br /><a href={site.maps} target="_blank" rel="noopener">{t.contact.maps}</a></dd></div>
+        </dl>
+        <p class="hours">{t.contact.hours}</p>
+      </div>
+      <div class="card form-card" data-hide-wa>
+        <h3>{t.contact.formTitle}</h3>
+        <p>{t.contact.formText}</p>
+        <EnquiryForm text={t.form} client:visible={{ rootMargin: '600px' }} services={services.map(({ slug, name }) => ({ slug, name }))} email={site.email} phoneLabel={site.phoneLabel} whatsapp={site.whatsapp} />
+      </div>
+    </div>
+  </section>
+</Base>

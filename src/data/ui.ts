@@ -1,0 +1,186 @@
+// All fixed page text. English and Bangla must have the same keys; `npm run check` reports any gap.
+export type Lang = 'en' | 'bn';
+type Pair = [string, string];
+
+const en = {
+  meta: {
+    title: 'SALAMABDUS | Accounting, Tax, VAT, HR & Business Consultancy in Bangladesh',
+    description: 'Plain-language accounting, bookkeeping, income tax, VAT/Mushak, payroll, RJSC business setup, corporate secretarial, financial advisory and virtual office consultancy in Bangladesh.',
+  },
+  address: 'Venus Complex, 2nd Floor, Kha-199/3-4, Pragati Sarani, Middle Badda, Badda PS, Dhaka-1212, Bangladesh',
+  tagline: 'Consultancy Services',
+  nav: { about: 'Who We Are', services: 'Services', how: 'How It Works', guides: 'Guides', team: 'Team', contact: 'Contact', faq: 'FAQ', cta: 'Free consultation', mobileCta: 'Get a free consultation', chat: 'Chat on WhatsApp', menu: 'Menu', main: 'Main', mobile: 'Mobile', skip: 'Skip to content' },
+  hero: {
+    title: 'Expert accounting, <em>tax, VAT</em>, HR &amp; corporate services in Bangladesh',
+    text: 'From registering your company with RJSC to monthly bookkeeping, income tax, Mushak-9.1 VAT filings and payroll, we keep your business compliant and explain it in plain language.',
+    cta: 'Get a free consultation',
+    whatsapp: 'WhatsApp us',
+    ticks: ['One dedicated point of contact', 'Advisory & compliance (non-audit)', 'Local & remote teams welcome'],
+    calendarTitle: 'Your compliance calendar',
+    calendar: [['Monthly VAT & Mushak-9.1', 'Monthly'], ['Bookkeeping & TDS / VDS', 'Recurring'], ['Payroll & HR compliance', 'Month end'], ['Annual tax & RJSC filings', 'Annual']] as Pair[],
+    faces: 'Meet the people who handle your filings',
+  },
+  areas: { label: 'Registrations and filings we handle', items: ['RJSC incorporation', 'NBR income tax', 'e-TIN', 'VAT & BIN', 'Mushak returns', 'Trade licence', 'Bangladesh Labour Act'] },
+  services: { title: 'Complete business support, <em>without the complexity</em>', text: 'Eight focused services tailored to your stage of growth. We provide hands-on consultancy and filing support, excluding statutory audit engagements.', more: 'View details' },
+  about: {
+    title: 'Why SALAMABDUS for <em>your business</em>?',
+    text: [
+      'Running a company in Bangladesh means coordinating with RJSC, NBR, VAT circles, commercial banks and labour rules, often all in the same month. We bring those workflows together under one consultancy.',
+      'Our team combines hands-on operational support with senior FCA-level advisory insight, so your books stay organized, taxes are filed on time, and leadership decisions rest on accurate numbers.',
+    ],
+    reasons: [
+      ['One point of contact', 'One consultant who understands your entity, filings and history from start to finish.'],
+      ['Shared deadline calendar', 'Clear monthly tracking for Mushak-9.1, TDS/VDS, payroll, tax returns and renewals.'],
+      ['Plain-language advice', 'Direct, actionable updates without dense jargon.'],
+      ['Right-sized scope', 'Start with a single registration or tax filing and scale to monthly bookkeeping when ready.'],
+    ] as Pair[],
+  },
+  sectors: {
+    title: 'Built for founders, SMEs &amp; <em>remote teams</em>',
+    text: 'Whether you are opening your first trade licence in Dhaka or running a distributed team from abroad, our monthly scope scales cleanly with your business.',
+    items: ['New startups', 'Growing SMEs', 'Foreign & remote teams', 'Tech & SaaS', 'E-commerce', 'Agencies & BPO', 'Trading companies', 'Consulting firms', 'Service businesses'],
+  },
+  how: {
+    title: 'Simple onboarding in <em>three steps</em>',
+    text: 'Tell us where your business stands and we map the exact documents, timeline and fee scope up front.',
+    steps: [
+      ['Book a discovery call', 'Share your business type, current registrations and immediate tax, VAT or accounting priorities via WhatsApp or the enquiry form.'],
+      ['Map your compliance plan', 'We review your requirements and share a clear checklist, deadline calendar, and transparent fixed or monthly quote.'],
+      ['Go live & stay compliant', 'Your dedicated consultant handles registrations, bookkeeping, payroll and NBR/VAT filings with regular status updates.'],
+    ] as Pair[],
+    toolsLabel: 'Tools we work with:',
+    tools: 'QuickBooks, Xero, Zoho Books, Microsoft 365 & Excel, TallyPrime, NBR e-Return & VAT portal.',
+  },
+  guides: { title: 'Practical Bangladesh <em>compliance guides</em>', text: 'Quick briefings to help founders and finance leads stay ahead of local deadlines.', read: 'Read the guide' },
+  team: { title: 'Experienced advisers <em>in your corner</em>', text: 'Accessible day-to-day execution backed by senior Chartered Accountant and corporate advisory experience.', portrait: 'Portrait of' },
+  faqTitle: 'Straight answers <em>before we begin</em>',
+  contact: {
+    title: 'Book your <em>free consultation</em>',
+    text: 'Get a clear action plan and transparent scope for your accounting, tax, VAT or business setup needs, with zero obligation.',
+    phone: 'Phone / WhatsApp', email: 'Email', office: 'Dhaka office', maps: 'Open in Google Maps',
+    hours: 'Typical response within one business day (Sun–Thu, Dhaka time).',
+    formTitle: 'Prepare your enquiry', formText: 'Fill in a few details, then send it through WhatsApp or email.',
+  },
+  form: {
+    general: 'General Consultation', name: 'Full name', phone: 'Phone / WhatsApp', email: 'Email address', service: 'Service needed', message: 'Brief details',
+    messageHint: 'Your company stage, timeline or question', sendWhatsapp: 'Send via WhatsApp', sendEmail: 'Send by email',
+    errorName: 'Please enter your name.', errorPhone: 'Please enter a valid phone or WhatsApp number.', errorEmail: 'Please check this email address.',
+    doneEmail: 'Opening your email app. If nothing opened, write to', doneWhatsapp: 'Your message is ready in WhatsApp. Press send there to finish, or call',
+    greeting: 'Hello SALAMABDUS,', lineName: 'Name', linePhone: 'Phone/WhatsApp', lineEmail: 'Email', lineService: 'Service', lineMessage: 'Details', subject: 'Consultancy enquiry',
+  },
+  whatsapp: {
+    hello: 'Hello SALAMABDUS',
+    hero: 'Hello SALAMABDUS, I need help with consultancy services in Bangladesh.',
+    menu: 'Hello SALAMABDUS, I would like to discuss accounting, tax, or VAT support in Bangladesh.',
+    float: 'Hello SALAMABDUS, I would like to enquire about your consultancy services.',
+    service: 'Hello SALAMABDUS, I would like to ask about {name}.',
+  },
+  service: { title: '{name} <em>in Bangladesh</em>', metaTitle: '{name} in Bangladesh | SALAMABDUS', request: 'Request this service', ask: 'Ask on WhatsApp', included: "What's included", relatedGuide: 'Related guide', all: 'All services' },
+  guide: { note: 'This is general guidance for Bangladesh businesses, not formal legal or tax advice for a specific case. Rates and deadlines change, so confirm the current rules before acting.', ask: 'Ask us about this topic', related: 'Related', service: 'Related service', more: 'More guides' },
+  footer: { about: 'Plain-language accounting, tax, VAT, payroll, business setup and corporate compliance consultancy in Bangladesh (non-audit services).', company: 'Company', rights: 'All rights reserved.', privacy: 'Privacy & scope notice' },
+  home: 'Home',
+  privacy: {
+    title: 'Privacy & scope notice',
+    description: 'How SALAMABDUS handles enquiry information and the scope of services listed on this site.',
+    detailsTitle: 'Your enquiry details',
+    details: 'Details you enter in the enquiry form stay in your browser until you choose to send them through WhatsApp or your email app. We do not sell enquiry information.',
+    remove: 'To update or remove details you have sent us, contact {email} or {phone}.',
+    scopeTitle: 'Scope of services',
+    scope: 'This website lists non-audit consultancy services only: accounting, tax, VAT, advisory, payroll, corporate secretarial, business setup and virtual office.',
+    guidanceTitle: 'General guidance',
+    guidance: 'Information in guides and FAQs is general guidance for Bangladesh businesses and is not formal legal or tax advice for a specific case.',
+  },
+};
+export type UI = typeof en;
+
+const bn: UI = {
+  meta: {
+    title: 'SALAMABDUS | বাংলাদেশে হিসাবরক্ষণ, আয়কর, ভ্যাট, এইচআর ও ব্যবসায়িক পরামর্শ',
+    description: 'বাংলাদেশে সহজ ভাষায় হিসাবরক্ষণ, আয়কর, ভ্যাট/মূসক, পে-রোল, আরজেএসসি কোম্পানি নিবন্ধন, কর্পোরেট সেক্রেটারিয়াল, আর্থিক পরামর্শ ও ভার্চুয়াল অফিস সেবা।',
+  },
+  address: 'ভেনাস কমপ্লেক্স, ২য় তলা, খ-১৯৯/৩-৪, প্রগতি সরণি, মধ্য বাড্ডা, বাড্ডা থানা, ঢাকা-১২১২, বাংলাদেশ',
+  tagline: 'কনসালট্যান্সি সার্ভিসেস',
+  nav: { about: 'আমাদের পরিচয়', services: 'সেবাসমূহ', how: 'কাজের ধাপ', guides: 'গাইড', team: 'আমাদের টিম', contact: 'যোগাযোগ', faq: 'সাধারণ প্রশ্ন', cta: 'ফ্রি পরামর্শ', mobileCta: 'ফ্রি পরামর্শ নিন', chat: 'হোয়াটসঅ্যাপে কথা বলুন', menu: 'মেনু', main: 'প্রধান মেনু', mobile: 'মোবাইল মেনু', skip: 'মূল অংশে যান' },
+  hero: {
+    title: 'বাংলাদেশে হিসাবরক্ষণ, <em>আয়কর, ভ্যাট</em>, এইচআর ও কর্পোরেট সেবা',
+    text: 'আরজেএসসিতে কোম্পানি নিবন্ধন থেকে শুরু করে প্রতি মাসের হিসাবরক্ষণ, আয়কর, মূসক-৯.১ ভ্যাট রিটার্ন ও পে-রোল: আপনার ব্যবসাকে আমরা নিয়মের মধ্যে রাখি এবং সবকিছু সহজ ভাষায় বুঝিয়ে দিই।',
+    cta: 'ফ্রি পরামর্শ নিন',
+    whatsapp: 'হোয়াটসঅ্যাপ করুন',
+    ticks: ['যোগাযোগের জন্য একজন নির্দিষ্ট কনসালট্যান্ট', 'পরামর্শ ও কমপ্লায়েন্স (অডিট নয়)', 'দেশি ও প্রবাসী সব টিমের জন্য'],
+    calendarTitle: 'আপনার কমপ্লায়েন্স ক্যালেন্ডার',
+    calendar: [['মাসিক ভ্যাট ও মূসক-৯.১', 'প্রতি মাসে'], ['হিসাবরক্ষণ ও টিডিএস / ভিডিএস', 'নিয়মিত'], ['পে-রোল ও এইচআর', 'মাস শেষে'], ['বার্ষিক কর ও আরজেএসসি রিটার্ন', 'প্রতি বছর']],
+    faces: 'যাঁরা আপনার কাজ সামলাবেন, তাঁদের সঙ্গে পরিচিত হোন',
+  },
+  areas: { label: 'যেসব নিবন্ধন ও রিটার্নের কাজ আমরা করি', items: ['আরজেএসসি নিবন্ধন', 'এনবিআর আয়কর', 'ই-টিআইএন', 'ভ্যাট ও বিআইএন', 'মূসক রিটার্ন', 'ট্রেড লাইসেন্স', 'বাংলাদেশ শ্রম আইন'] },
+  services: { title: 'ব্যবসার সব সহায়তা, <em>কোনো জটিলতা ছাড়াই</em>', text: 'আপনার ব্যবসার প্রয়োজন অনুযায়ী আটটি সেবা। আমরা সরাসরি পরামর্শ ও রিটার্ন দাখিলে সহায়তা দিই; বিধিবদ্ধ অডিট এর অন্তর্ভুক্ত নয়।', more: 'বিস্তারিত দেখুন' },
+  about: {
+    title: 'আপনার ব্যবসার জন্য <em>কেন SALAMABDUS</em>?',
+    text: [
+      'বাংলাদেশে কোম্পানি চালাতে গেলে আরজেএসসি, এনবিআর, ভ্যাট সার্কেল, ব্যাংক ও শ্রম আইনের নিয়ম প্রায়ই একই মাসে একসঙ্গে সামলাতে হয়। আমরা এই সব কাজ এক জায়গায় নিয়ে আসি।',
+      'দৈনন্দিন কাজে সরাসরি সহায়তার সঙ্গে আমাদের টিমে আছে অভিজ্ঞ এফসিএ পর্যায়ের পরামর্শ। তাই আপনার হিসাব গোছানো থাকে, কর সময়মতো দাখিল হয় এবং সিদ্ধান্ত নেওয়া যায় সঠিক তথ্যের ভিত্তিতে।',
+    ],
+    reasons: [
+      ['একজনের সঙ্গেই যোগাযোগ', 'একজন কনসালট্যান্ট শুরু থেকে শেষ পর্যন্ত আপনার প্রতিষ্ঠান, রিটার্ন ও আগের সব তথ্য জানেন।'],
+      ['সময়সীমার যৌথ ক্যালেন্ডার', 'মূসক-৯.১, টিডিএস/ভিডিএস, পে-রোল, কর রিটার্ন ও নবায়নের পরিষ্কার মাসিক হিসাব।'],
+      ['সহজ ভাষায় পরামর্শ', 'কঠিন পরিভাষা ছাড়া সরাসরি ও কাজে লাগানোর মতো তথ্য।'],
+      ['প্রয়োজনমতো সেবা', 'একটি নিবন্ধন বা কর রিটার্ন দিয়ে শুরু করুন, পরে প্রয়োজন হলে মাসিক হিসাবরক্ষণ যোগ করুন।'],
+    ],
+  },
+  sectors: {
+    title: 'উদ্যোক্তা, এসএমই ও <em>রিমোট টিমের জন্য</em>',
+    text: 'ঢাকায় প্রথম ট্রেড লাইসেন্স করছেন, নাকি বিদেশ থেকে টিম চালাচ্ছেন, আমাদের মাসিক সেবা আপনার ব্যবসার সঙ্গে তাল মিলিয়ে বাড়ে।',
+    items: ['নতুন স্টার্টআপ', 'বর্ধনশীল এসএমই', 'বিদেশি ও রিমোট টিম', 'প্রযুক্তি ও সফটওয়্যার', 'ই-কমার্স', 'এজেন্সি ও বিপিও', 'ট্রেডিং কোম্পানি', 'পরামর্শক প্রতিষ্ঠান', 'সেবা খাতের ব্যবসা'],
+  },
+  how: {
+    title: 'মাত্র <em>তিন ধাপে</em> শুরু',
+    text: 'আপনার ব্যবসার বর্তমান অবস্থা জানান। কী কী কাগজ, কত সময় ও কত ফি লাগবে, আমরা শুরুতেই জানিয়ে দেব।',
+    steps: [
+      ['প্রাথমিক আলোচনা', 'হোয়াটসঅ্যাপ বা ফর্মের মাধ্যমে ব্যবসার ধরন, বর্তমান নিবন্ধন এবং কর, ভ্যাট বা হিসাবের জরুরি প্রয়োজন জানান।'],
+      ['কমপ্লায়েন্স পরিকল্পনা', 'আপনার প্রয়োজন যাচাই করে আমরা কাগজপত্রের তালিকা, সময়সীমার ক্যালেন্ডার এবং এককালীন বা মাসিক ফি পরিষ্কারভাবে জানাই।'],
+      ['কাজ শুরু ও নিয়মিত কমপ্লায়েন্স', 'আপনার নির্দিষ্ট কনসালট্যান্ট নিবন্ধন, হিসাবরক্ষণ, পে-রোল এবং এনবিআর/ভ্যাট রিটার্নের কাজ করেন ও নিয়মিত অগ্রগতি জানান।'],
+    ],
+    toolsLabel: 'আমরা যেসব সফটওয়্যারে কাজ করি:',
+    tools: 'QuickBooks, Xero, Zoho Books, Microsoft 365 ও Excel, TallyPrime, এনবিআর ই-রিটার্ন ও ভ্যাট পোর্টাল।',
+  },
+  guides: { title: 'বাংলাদেশের ব্যবসার জন্য <em>সহজ গাইড</em>', text: 'উদ্যোক্তা ও হিসাব বিভাগের জন্য সংক্ষিপ্ত নির্দেশনা, যাতে কোনো সময়সীমা বাদ না পড়ে।', read: 'গাইডটি পড়ুন' },
+  team: { title: 'আপনার পাশে <em>অভিজ্ঞ পরামর্শক</em>', text: 'প্রতিদিনের কাজে সহজে পাওয়া যায় এমন টিম, সঙ্গে চার্টার্ড অ্যাকাউন্ট্যান্ট ও কর্পোরেট পরামর্শের অভিজ্ঞতা।', portrait: 'ছবি:' },
+  faqTitle: 'শুরু করার আগে <em>সাধারণ প্রশ্ন</em>',
+  contact: {
+    title: 'আপনার <em>ফ্রি পরামর্শ</em> বুক করুন',
+    text: 'হিসাব, কর, ভ্যাট বা ব্যবসা শুরুর জন্য পরিষ্কার পরিকল্পনা ও কাজের পরিধি জেনে নিন। কোনো বাধ্যবাধকতা নেই।',
+    phone: 'ফোন / হোয়াটসঅ্যাপ', email: 'ইমেইল', office: 'ঢাকা অফিস', maps: 'গুগল ম্যাপে দেখুন',
+    hours: 'সাধারণত এক কর্মদিবসের মধ্যে উত্তর দেওয়া হয় (রবি–বৃহস্পতি, ঢাকার সময়)।',
+    formTitle: 'আপনার প্রয়োজন জানান', formText: 'কয়েকটি তথ্য লিখুন, তারপর হোয়াটসঅ্যাপ বা ইমেইলে পাঠান।',
+  },
+  form: {
+    general: 'সাধারণ পরামর্শ', name: 'পুরো নাম', phone: 'ফোন / হোয়াটসঅ্যাপ', email: 'ইমেইল ঠিকানা', service: 'কোন সেবা প্রয়োজন', message: 'সংক্ষিপ্ত বিবরণ',
+    messageHint: 'ব্যবসার অবস্থা, সময়সীমা বা আপনার প্রশ্ন', sendWhatsapp: 'হোয়াটসঅ্যাপে পাঠান', sendEmail: 'ইমেইলে পাঠান',
+    errorName: 'অনুগ্রহ করে আপনার নাম লিখুন।', errorPhone: 'অনুগ্রহ করে সঠিক ফোন বা হোয়াটসঅ্যাপ নম্বর লিখুন।', errorEmail: 'ইমেইল ঠিকানাটি আবার দেখুন।',
+    doneEmail: 'আপনার ইমেইল অ্যাপ খুলছে। না খুললে লিখুন এই ঠিকানায়:', doneWhatsapp: 'হোয়াটসঅ্যাপে আপনার বার্তা তৈরি আছে। সেখানে সেন্ড চাপুন, অথবা কল করুন:',
+    greeting: 'আসসালামু আলাইকুম SALAMABDUS,', lineName: 'নাম', linePhone: 'ফোন/হোয়াটসঅ্যাপ', lineEmail: 'ইমেইল', lineService: 'সেবা', lineMessage: 'বিবরণ', subject: 'পরামর্শের অনুরোধ',
+  },
+  whatsapp: {
+    hello: 'আসসালামু আলাইকুম SALAMABDUS',
+    hero: 'আসসালামু আলাইকুম SALAMABDUS, বাংলাদেশে ব্যবসায়িক পরামর্শ সেবা প্রয়োজন।',
+    menu: 'আসসালামু আলাইকুম SALAMABDUS, হিসাব, কর বা ভ্যাট বিষয়ে কথা বলতে চাই।',
+    float: 'আসসালামু আলাইকুম SALAMABDUS, আপনাদের সেবা সম্পর্কে জানতে চাই।',
+    service: 'আসসালামু আলাইকুম SALAMABDUS, "{name}" সেবা সম্পর্কে জানতে চাই।',
+  },
+  service: { title: 'বাংলাদেশে <em>{name}</em>', metaTitle: 'বাংলাদেশে {name} | SALAMABDUS', request: 'এই সেবাটি নিন', ask: 'হোয়াটসঅ্যাপে জিজ্ঞাসা করুন', included: 'এই সেবায় যা থাকছে', relatedGuide: 'সম্পর্কিত গাইড', all: 'সব সেবা' },
+  guide: { note: 'এটি বাংলাদেশের ব্যবসার জন্য সাধারণ নির্দেশনা, কোনো নির্দিষ্ট বিষয়ে আনুষ্ঠানিক আইনি বা কর পরামর্শ নয়। হার ও সময়সীমা বদলাতে পারে, তাই পদক্ষেপ নেওয়ার আগে বর্তমান নিয়ম যাচাই করুন।', ask: 'এ বিষয়ে আমাদের জিজ্ঞাসা করুন', related: 'সম্পর্কিত', service: 'সম্পর্কিত সেবা', more: 'আরও গাইড' },
+  footer: { about: 'বাংলাদেশে সহজ ভাষায় হিসাবরক্ষণ, কর, ভ্যাট, পে-রোল, ব্যবসা শুরু ও কর্পোরেট কমপ্লায়েন্স পরামর্শ (অডিট সেবা নয়)।', company: 'প্রতিষ্ঠান', rights: 'সর্বস্বত্ব সংরক্ষিত।', privacy: 'গোপনীয়তা ও সেবার পরিধি' },
+  home: 'হোম',
+  privacy: {
+    title: 'গোপনীয়তা ও সেবার পরিধি',
+    description: 'SALAMABDUS আপনার পাঠানো তথ্য কীভাবে ব্যবহার করে এবং এই ওয়েবসাইটের সেবার পরিধি।',
+    detailsTitle: 'আপনার পাঠানো তথ্য',
+    details: 'ফর্মে লেখা তথ্য আপনার ব্রাউজারেই থাকে, যতক্ষণ না আপনি নিজে হোয়াটসঅ্যাপ বা ইমেইলে পাঠান। আমরা কারও তথ্য বিক্রি করি না।',
+    remove: 'আমাদের কাছে পাঠানো তথ্য সংশোধন বা মুছে ফেলতে যোগাযোগ করুন: {email} অথবা {phone}।',
+    scopeTitle: 'সেবার পরিধি',
+    scope: 'এই ওয়েবসাইটে শুধু অডিট-বহির্ভূত পরামর্শ সেবা রয়েছে: হিসাবরক্ষণ, কর, ভ্যাট, আর্থিক পরামর্শ, পে-রোল, কর্পোরেট সেক্রেটারিয়াল, ব্যবসা শুরু ও ভার্চুয়াল অফিস।',
+    guidanceTitle: 'সাধারণ নির্দেশনা',
+    guidance: 'গাইড ও প্রশ্নোত্তরের তথ্য বাংলাদেশের ব্যবসার জন্য সাধারণ নির্দেশনা; কোনো নির্দিষ্ট বিষয়ে আনুষ্ঠানিক আইনি বা কর পরামর্শ নয়।',
+  },
+};
+
+export const ui: Record<Lang, UI> = { en, bn };

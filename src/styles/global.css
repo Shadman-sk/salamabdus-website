@@ -53,7 +53,7 @@ summary::-webkit-details-marker { display: none; }
 
 .header { position: sticky; top: 0; z-index: 50; background: var(--bg); border-bottom: 1px solid var(--line); view-transition-name: header; }
 .header-row { display: flex; align-items: center; justify-content: space-between; gap: 20px; height: 60px; }
-.header .logo svg { width: 38px; height: 38px; }
+.header .logo svg { flex: none; width: 38px; height: 38px; }
 .header .logo b { font-size: 1.2rem; }
 .header .logo small { margin-top: 3px; }
 .header-cta { min-height: 40px; padding: 7px 20px; font-size: .9rem; }
@@ -63,7 +63,7 @@ summary::-webkit-details-marker { display: none; }
 .logo small { display: block; margin-top: 4px; font-size: .75rem; line-height: 1; color: var(--muted); }
 .logo.dark, .logo.dark small { color: var(--bg); }
 .logo.dark .bar { stroke: var(--lime); }
-.nav { display: flex; align-items: center; gap: 26px; font-size: .92rem; font-weight: 600; }
+.nav { margin-left: auto; display: flex; align-items: center; gap: 26px; font-size: .92rem; font-weight: 600; }
 .nav > a, .drop > summary { display: flex; align-items: center; gap: 4px; min-height: 44px; }
 .nav > a { background: linear-gradient(var(--lime-ink), var(--lime-ink)) left calc(50% + 14px) / 0 2px no-repeat; transition: background-size .35s var(--ease), color .2s; }
 .nav > a:hover, .nav > a.current { background-size: 100% 2px; }
@@ -76,6 +76,8 @@ summary::-webkit-details-marker { display: none; }
 .drop-panel a:hover { background: var(--lime-soft); }
 .drop-panel strong { display: block; color: var(--forest); }
 .drop-panel span { font-size: .82rem; font-weight: 500; color: var(--muted); }
+.lang { display: flex; align-items: center; min-height: 44px; margin-left: auto; font: 600 .92rem/1.4 'Manrope Variable', 'Nirmala UI', 'Noto Sans Bengali', sans-serif; }
+.lang:hover { color: var(--lime-ink); }
 .mobile { display: none; }
 .mobile > summary { display: grid; place-items: center; width: 44px; height: 44px; border: 1px solid var(--line); border-radius: 10px; background: var(--white); }
 .mobile:not([open]) .close-i, .mobile[open] .open-i { display: none; }
@@ -97,7 +99,7 @@ summary::-webkit-details-marker { display: none; }
 .calendar b { color: var(--lime); font-weight: 600; white-space: nowrap; }
 .faces { display: flex; align-items: center; padding-top: 22px; border-top: 1px solid #ffffff22; font-size: .9rem; line-height: 1.4; color: var(--pale); }
 .faces img { width: 48px; height: 48px; flex-shrink: 0; border-radius: 50%; border: 2px solid var(--bg); margin-right: -12px; }
-.faces span { margin-left: 26px; text-wrap: balance; }
+.faces span { min-width: 0; margin-left: 26px; text-wrap: balance; }
 .faces:hover span { color: var(--lime); }
 .strip { background: var(--forest); color: var(--bg); }
 main { overflow-x: clip; }
@@ -266,6 +268,20 @@ body:has(.mobile[open]) .wa { display: none; }
 @media (max-width: 560px) {
   .services, .team, .footer-grid { grid-template-columns: 1fr; }
 }
+/* Bangla: its own font, more line height, no letter spacing or slanted text */
+[lang='bn'] body { font-family: 'Manrope Variable', 'Noto Sans Bengali Variable', 'Nirmala UI', sans-serif; line-height: 1.75; }
+[lang='bn'] :is(h1, h2, h3), [lang='bn'] .steps li::before { font-family: 'Noto Sans Bengali Variable', 'Nirmala UI', sans-serif; font-weight: 600; line-height: 1.4; letter-spacing: 0; }
+[lang='bn'] h1 { font-size: clamp(2rem, 4.2vw, 3.1rem); }
+[lang='bn'] h2 { font-size: clamp(1.65rem, 3vw, 2.3rem); }
+[lang='bn'] h3 { font-size: 1.2rem; }
+[lang='bn'] :is(.calendar, .side) h2 { font-size: 1.35rem; }
+[lang='bn'] .footer h2 { font-size: 1rem; }
+[lang='bn'] .guide-lead h3 { font-size: clamp(1.4rem, 2.5vw, 1.8rem); }
+[lang='bn'] .header .logo small { line-height: 1.3; margin-top: 1px; }
+[lang='bn'] em { font-style: normal; }
+[lang='bn'] .steps li::before { content: counter(s, bengali); }
+[lang='bn'] ol.guide-list { list-style-type: bengali; }
+
 @media (max-width: 560px) {
   .actions .btn { width: 100%; }
   .watermark { width: 280px; opacity: .045; }
@@ -370,4 +386,13 @@ body:has(.mobile[open]) .wa { display: none; }
   html { scroll-behavior: auto; }
   *, *::before, *::after { transition: none !important; }
   @view-transition { navigation: none; }
+}
+
+@media (max-width: 360px) {
+  .header-row { gap: 10px; }
+  .header .logo { gap: 7px; }
+  .header .logo svg { width: 28px; height: 28px; }
+  .header .logo b { font-size: .95rem; }
+  .faces { flex-wrap: wrap; row-gap: 12px; }
+  .faces span { flex-basis: 100%; margin-left: 0; }
 }

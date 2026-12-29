@@ -1,0 +1,27 @@
+---
+import Base from '../layouts/Base.astro';
+import { site } from '../data/site';
+import { getContent, type Lang } from '../data/content';
+
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const { t } = getContent(lang);
+const p = t.privacy;
+const remove = p.remove
+  .replace('{email}', `<a href="mailto:${site.email}">${site.email}</a>`)
+  .replace('{phone}', `<a href="tel:${site.phone}">${site.phoneLabel}</a>`);
+---
+<Base lang={lang} title={`${p.title} | SALAMABDUS`} description={p.description}>
+  <section class="page-head"><div class="container"><h1>{p.title}</h1></div></section>
+  <section class="section">
+    <div class="container prose">
+      <h2>{p.detailsTitle}</h2>
+      <p>{p.details}</p>
+      <p set:html={remove} />
+      <h2>{p.scopeTitle}</h2>
+      <p>{p.scope}</p>
+      <h2>{p.guidanceTitle}</h2>
+      <p>{p.guidance}</p>
+    </div>
+  </section>
+</Base>

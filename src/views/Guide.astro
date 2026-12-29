@@ -1,0 +1,35 @@
+---
+import Base from '../layouts/Base.astro';
+import { getContent, type Lang } from '../data/content';
+
+interface Props { lang: Lang; slug: string }
+const { lang, slug } = Astro.props;
+const { t, link, services, guides } = getContent(lang);
+const guide = guides.find((g) => g.slug === slug)!;
+const service = services.find((s) => s.slug === guide.service)!;
+const List = guide.ordered ? 'ol' : 'ul';
+---
+<Base lang={lang} title={`${guide.title} | SALAMABDUS`} description={guide.summary}>
+  <section class="page-head">
+    <div class="container">
+      <p class="crumb"><a href={link('/')}>{t.home}</a> / <a href={link('/#guides')}>{t.nav.guides}</a></p>
+      <h1>{guide.title}</h1>
+      <p class="lead">{guide.intro}</p>
+    </div>
+  </section>
+  <section class="section">
+    <div class="container detail">
+      <div>
+        <List class="guide-list">{guide.items.map((i) => <li>{i}</li>)}</List>
+        <p class="note">{t.guide.note}</p>
+        <a class="btn primary" href={link(`/?service=${service.slug}#contact`)}>{t.guide.ask}</a>
+      </div>
+      <nav class="card side" aria-label={t.guide.related}>
+        <h2>{t.guide.service}</h2>
+        <a href={link(`/services/${service.slug}/`)}>{service.name}</a>
+        <h2>{t.guide.more}</h2>
+        {guides.filter((g) => g !== guide).map((g) => <a href={link(`/guides/${g.slug}/`)}>{g.title}</a>)}
+      </nav>
+    </div>
+  </section>
+</Base>

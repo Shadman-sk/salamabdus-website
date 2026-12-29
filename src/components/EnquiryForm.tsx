@@ -1,19 +1,20 @@
 import { useEffect, useRef, useState, type FormEvent } from 'react';
+import type { UI } from '../data/ui';
 
 interface Props {
+  text: UI['form'];
   services: { slug: string; name: string }[];
   email: string;
   phoneLabel: string;
   whatsapp: string;
 }
 
-const GENERAL = 'General Consultation';
 type Errors = Partial<Record<'name' | 'phone' | 'email', string>>;
 
-export default function EnquiryForm({ services, email, phoneLabel, whatsapp }: Props) {
+export default function EnquiryForm({ text, services, email, phoneLabel, whatsapp }: Props) {
   const form = useRef<HTMLFormElement>(null);
   const [ready, setReady] = useState(false);
-  const [service, setService] = useState(GENERAL);
+  const [service, setService] = useState(text.general);
   const [errors, setErrors] = useState<Errors>({});
   const [status, setStatus] = useState('');
 
@@ -32,9 +33,9 @@ export default function EnquiryForm({ services, email, phoneLabel, whatsapp }: P
     const submitter = (event.nativeEvent as SubmitEvent).submitter as HTMLButtonElement | null;
 
     const found: Errors = {};
-    if (!value('name')) found.name = 'Please enter your name.';
-    if (value('phone').replace(/\D/g, '').length < 7) found.phone = 'Please enter a valid phone or WhatsApp number.';
-    if (value('email') && !/^\S+@\S+\.\S+$/.test(value('email'))) found.email = 'Please check this email address.';
+    if (!value('name')) found.name = text.errorName;
+    if (value('phone').replace(/\D/g, '').length < 7) found.phone = text.errorPhone;
+    if (value('email') && !/^\S+@\S+\.\S+$/.test(value('email'))) found.email = text.errorEmail;
     setErrors(found);
     const first = Object.keys(found)[0];
     if (first) {
@@ -44,22 +45,22 @@ export default function EnquiryForm({ services, email, phoneLabel, whatsapp }: P
     }
 
     const message = [
-      'Hello SALAMABDUS,',
+      text.greeting,
       '',
-      `Name: ${value('name')}`,
-      `Phone/WhatsApp: ${value('phone')}`,
-      ...(value('email') ? [`Email: ${value('email')}`] : []),
-      `Service: ${service}`,
-      ...(value('message') ? [`Details: ${value('message')}`] : []),
+      `${text.lineName}: ${value('name')}`,
+      `${text.linePhone}: ${value('phone')}`,
+      ...(value('email') ? [`${text.lineEmail}: ${value('email')}`] : []),
+      `${text.lineService}: ${service}`,
+      ...(value('message') ? [`${text.lineMessage}: ${value('message')}`] : []),
     ].join('\n');
 
     if (submitter?.value === 'email') {
-      const subject = `Consultancy enquiry: ${service} (${value('name')})`;
+      const subject = `${text.subject}: ${service} (${value('name')})`;
       window.location.href = `mailto:${email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(message)}`;
-      setStatus(`Opening your email app. If nothing opened, write to ${email}.`);
+      setStatus(`${text.doneEmail} ${email}`);
     } else {
       window.open(`https://wa.me/${whatsapp}?text=${encodeURIComponent(message)}`, '_blank', 'noopener');
-      setStatus(`Your message is ready in WhatsApp. Press send there to finish, or call ${phoneLabel}.`);
+      setStatus(`${text.doneWhatsapp} ${phoneLabel}`);
     }
   }
 
@@ -75,34 +76,34 @@ export default function EnquiryForm({ services, email, phoneLabel, whatsapp }: P
   return (
     <form ref={form} className="form" onSubmit={submit} noValidate>
       <div className="field">
-        <label htmlFor="f-name">Full name *</label>
+        <label htmlFor="f-name">{text.name} *</label>
         <input {...field('name')} type="text" autoComplete="name" required />
         {error('name')}
       </div>
       <div className="field">
-        <label htmlFor="f-phone">Phone / WhatsApp *</label>
+        <label htmlFor="f-phone">{text.phone} *</label>
         <input {...field('phone')} type="tel" autoComplete="tel" required placeholder="+880 1XXX-XXXXXX" />
         {error('phone')}
       </div>
       <div className="field">
-        <label htmlFor="f-email">Email address</label>
+        <label htmlFor="f-email">{text.email}</label>
         <input {...field('email')} type="email" autoComplete="email" />
         {error('email')}
       </div>
       <div className="field">
-        <label htmlFor="f-service">Service needed</label>
+        <label htmlFor="f-service">{text.service}</label>
         <select id="f-service" name="service" value={service} onChange={(e) => setService(e.target.value)}>
-          <option>{GENERAL}</option>
+          <option>{text.general}</option>
           {services.map((s) => <option key={s.slug}>{s.name}</option>)}
         </select>
       </div>
       <div className="field wide">
-        <label htmlFor="f-message">Brief details</label>
-        <textarea id="f-message" name="message" rows={4} placeholder="Your company stage, timeline or question" />
+        <label htmlFor="f-message">{text.message}</label>
+        <textarea id="f-message" name="message" rows={4} placeholder={text.messageHint} />
       </div>
       <div className="actions wide">
-        <button className="btn primary" type="submit" value="whatsapp" disabled={!ready}>Send via WhatsApp</button>
-        <button className="btn outline" type="submit" value="email" disabled={!ready}>Send by email</button>
+        <button className="btn primary" type="submit" value="whatsapp" disabled={!ready}>{text.sendWhatsapp}</button>
+        <button className="btn outline" type="submit" value="email" disabled={!ready}>{text.sendEmail}</button>
       </div>
       <p className="status wide" role="status">{status}</p>
     </form>

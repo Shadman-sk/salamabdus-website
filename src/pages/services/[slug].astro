@@ -1,40 +1,7 @@
 ---
-import Base from '../../layouts/Base.astro';
-import Icon from '../../components/Icon.astro';
-import { services, type Service } from '../../data/services';
-import { guides } from '../../data/guides';
-import { whatsappLink } from '../../data/site';
+import Service from '../../views/Service.astro';
+import { services } from '../../data/services';
 
-export const getStaticPaths = () => services.map((service) => ({ params: { slug: service.slug }, props: { service } }));
-interface Props { service: Service }
-const { service } = Astro.props;
-const guide = guides.find((g) => g.slug === service.guide);
+export const getStaticPaths = () => services.map(({ slug }) => ({ params: { slug } }));
 ---
-<Base title={`${service.name} in Bangladesh | SALAMABDUS`} description={service.summary}>
-  <section class="page-head">
-    <div class="container">
-      <p class="crumb"><a href="/">Home</a> / <a href="/#services">Services</a></p>
-      <h1>{service.name} <em>in Bangladesh</em></h1>
-      <p class="lead">{service.intro}</p>
-      <div class="actions">
-        <a class="btn lime" href={`/?service=${service.slug}#contact`}>Request this service</a>
-        <a class="btn ghost" href={whatsappLink(`Hello SALAMABDUS, I would like to ask about ${service.name}.`)} target="_blank" rel="noopener">Ask on WhatsApp</a>
-      </div>
-    </div>
-  </section>
-  <section class="section">
-    <div class="container detail">
-      <div>
-        <h2>What's included</h2>
-        <ul class="checklist">{service.items.map((i) => <li><Icon size={20} path='<path d="m5 12 5 5 9-10"/>' />{i}</li>)}</ul>
-        {guide && (
-          <a class="card guide" href={`/guides/${guide.slug}/`}><small>Related guide</small><h3>{guide.title}</h3><p>{guide.summary}</p></a>
-        )}
-      </div>
-      <nav class="card side" aria-label="All services">
-        <h2>All services</h2>
-        {services.map((s) => <a href={`/services/${s.slug}/`} aria-current={s === service ? 'page' : undefined}>{s.name}</a>)}
-      </nav>
-    </div>
-  </section>
-</Base>
+<Service lang="en" slug={Astro.params.slug} />

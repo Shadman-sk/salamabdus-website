@@ -7,5 +7,5 @@ export default defineConfig({
   trailingSlash: 'always',
   prefetch: { defaultStrategy: 'hover', prefetchAll: true },
   build: { inlineStylesheets: 'always' },
-  integrations: [react(), sitemap()],
+  integrations: [react(), sitemap({ i18n: { defaultLocale: 'en', locales: { en: 'en', bn: 'bn' } } })],
 });
