@@ -40,6 +40,21 @@ const [about, ...rest] = nav;
   </div>
 </header>
 <script>
+  // Underline the menu link for the section being read.
+  const links = [...document.querySelectorAll<HTMLAnchorElement>('.nav > a')];
+  const sections = new Map<Element, HTMLAnchorElement>();
+  if (location.pathname === '/') {
+    links.forEach((a) => {
+      const section = document.getElementById(a.hash.slice(1));
+      if (section) sections.set(section, a);
+    });
+  }
+  const spy = new IntersectionObserver(
+    (entries) => entries.forEach((e) => sections.get(e.target)?.classList.toggle('current', e.isIntersecting)),
+    { rootMargin: '-45% 0px -54% 0px' },
+  );
+  sections.forEach((_, section) => spy.observe(section));
+
   const menus = document.querySelectorAll<HTMLDetailsElement>('[data-menu]');
   document.addEventListener('click', (e) => {
     const target = e.target as Element;

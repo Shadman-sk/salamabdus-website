@@ -80,7 +80,10 @@ const schema = {
   </section>
 
   <section class="strip" aria-label="Registrations and filings we handle">
-    <ul class="container">{areas.map((a) => <li>{a}</li>)}</ul>
+    <div class="strip-track">
+      <ul class="container">{areas.map((a) => <li>{a}</li>)}</ul>
+      <ul class="container copy" aria-hidden="true">{areas.map((a) => <li>{a}</li>)}</ul>
+    </div>
   </section>
 
   <section class="section" id="services">
@@ -124,6 +127,10 @@ const schema = {
   </section>
 
   <section class="section band" id="how">
+    <svg class="watermark" viewBox="0 0 120 120" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true">
+      <path class="ring" d="M56.5 109.9A50 50 0 1 1 63.5 109.9" />
+      <path d="M47 75h26M42.5 89.2 60 35.5l17.5 53.7M82.5 40C82.5 28.5 72.5 23 60 23c-13.2 0-23.5 7.8-23.5 18.5C36.5 52.8 47 56.8 60 60c13 3.2 23.5 7.2 23.5 18.5 0 10.7-10.3 18-23.5 18-12.5 0-22.5-5.5-22.5-16.5" />
+    </svg>
     <div class="container">
       <div class="head">
         <h2>Simple onboarding in <em>three steps</em></h2>
@@ -162,7 +169,7 @@ const schema = {
       <div class="team">
         {team.map((m) => (
           <article>
-            <Image src={m.photo} alt={`Portrait of ${m.name}`} widths={[200, 400]} sizes="200px" />
+            <div class="portrait"><Image src={m.photo} alt={`Portrait of ${m.name}`} widths={[200, 400]} sizes="200px" /></div>
             <h3>{m.name}</h3>
             <strong>{m.role}</strong>
             <p>{m.bio}</p>
@@ -188,7 +195,7 @@ const schema = {
 
   <section class="section" id="contact">
     <div class="container contact">
-      <div class="contact-info">
+      <div class="contact-info" data-hide-wa>
         <h2>Book your <em>free consultation</em></h2>
         <p>Get a clear action plan and transparent scope for your accounting, tax, VAT or business setup needs, with zero obligation.</p>
         <dl>
