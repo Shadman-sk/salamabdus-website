@@ -1,0 +1,7 @@
+export const faqs = [
+  { q: 'Do you offer statutory auditing services?', a: 'No. SALAMABDUS focuses strictly on non-audit consultancy: business setup, bookkeeping & accounting, income tax, VAT/Mushak, financial advisory, payroll & HR compliance, corporate secretarial filings, and virtual office support.' },
+  { q: 'Can we work together remotely from outside Dhaka or abroad?', a: 'Yes. Most monthly bookkeeping, tax, VAT, payroll and advisory workflows are handled completely remotely over email, WhatsApp, cloud accounting tools and scheduled video calls.' },
+  { q: 'How do you price monthly vs. one-time services?', a: 'One-time tasks like RJSC registration, e-TIN, BIN setup or annual tax returns are quoted as clear fixed fees. Ongoing bookkeeping, monthly VAT and payroll are structured as right-sized monthly retainers based on transaction volume and headcount.' },
+  { q: 'I already have an existing company. Can you take over mid-year?', a: 'Yes. We start with a quick document and filing status review, organize any backlog in your books or Mushak registers, and transition cleanly into our monthly compliance calendar.' },
+  { q: 'What do I need to get started with a free consultation?', a: 'Just tell us your entity type (sole proprietorship, Pvt Ltd, or planned startup), approximate monthly activity, and the main issue you want solved. No sensitive documents are needed for the initial call.' },
+];

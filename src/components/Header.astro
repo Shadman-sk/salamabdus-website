@@ -1,0 +1,58 @@
+---
+import Logo from './Logo.astro';
+import Icon from './Icon.astro';
+import { nav, site, whatsappLink } from '../data/site';
+import { services } from '../data/services';
+const [about, ...rest] = nav;
+---
+<header class="header">
+  <div class="container header-row">
+    <Logo />
+    <nav class="nav" aria-label="Main">
+      <a href={about.href}>{about.label}</a>
+      <details class="drop" data-menu>
+        <summary>Services <Icon size={16} path='<path d="m6 9 6 6 6-6"/>' /></summary>
+        <div class="drop-panel">
+          {services.map((s) => (
+            <a href={`/services/${s.slug}/`}><strong>{s.name}</strong><span>{s.short}</span></a>
+          ))}
+        </div>
+      </details>
+      {rest.map((n) => <a href={n.href}>{n.label}</a>)}
+    </nav>
+    <a class="btn primary header-cta" href="/#contact">Free consultation</a>
+    <details class="mobile" data-menu>
+      <summary aria-label="Menu">
+        <Icon path='<path class="open-i" d="M4 7h16M4 12h16M4 17h16"/><path class="close-i" d="m6 6 12 12M18 6 6 18"/>' />
+      </summary>
+      <nav class="mobile-panel" aria-label="Mobile">
+        <a href={about.href}>{about.label}</a>
+        <a href="/#services">Services</a>
+        <div class="mobile-services">
+          {services.map((s) => <a href={`/services/${s.slug}/`}>{s.name}</a>)}
+        </div>
+        {rest.map((n) => <a href={n.href}>{n.label}</a>)}
+        <a class="btn lime" href="/#contact">Get a free consultation</a>
+        <a class="btn ghost" href={whatsappLink('Hello SALAMABDUS, I would like to discuss accounting, tax, or VAT support in Bangladesh.')} target="_blank" rel="noopener">Chat on WhatsApp</a>
+        <a class="mobile-phone" href={`tel:${site.phone}`}>{site.phoneLabel}</a>
+      </nav>
+    </details>
+  </div>
+</header>
+<script>
+  const menus = document.querySelectorAll<HTMLDetailsElement>('[data-menu]');
+  document.addEventListener('click', (e) => {
+    const target = e.target as Element;
+    menus.forEach((m) => {
+      if (m.open && (!m.contains(target) || target.closest('a'))) m.open = false;
+    });
+  });
+  document.addEventListener('keydown', (e) => {
+    if (e.key !== 'Escape') return;
+    menus.forEach((m) => {
+      if (!m.open) return;
+      m.open = false;
+      m.querySelector('summary')?.focus();
+    });
+  });
+</script>

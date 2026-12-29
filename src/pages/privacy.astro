@@ -1,0 +1,18 @@
+---
+import Base from '../layouts/Base.astro';
+import { site } from '../data/site';
+---
+<Base title="Privacy & scope notice | SALAMABDUS" description="How SALAMABDUS handles enquiry information and the scope of services listed on this site.">
+  <section class="page-head"><div class="container"><h1>Privacy & scope notice</h1></div></section>
+  <section class="section">
+    <div class="container prose">
+      <h2>Your enquiry details</h2>
+      <p>Details you enter in the enquiry form stay in your browser until you choose to send them through WhatsApp or your email app. We do not sell enquiry information.</p>
+      <p>To update or remove details you have sent us, contact <a href={`mailto:${site.email}`}>{site.email}</a> or <a href={`tel:${site.phone}`}>{site.phoneLabel}</a>.</p>
+      <h2>Scope of services</h2>
+      <p>This website lists non-audit consultancy services only: accounting, tax, VAT, advisory, payroll, corporate secretarial, business setup and virtual office.</p>
+      <h2>General guidance</h2>
+      <p>Information in guides and FAQs is general guidance for Bangladesh businesses and is not formal legal or tax advice for a specific case.</p>
+    </div>
+  </section>
+</Base>
